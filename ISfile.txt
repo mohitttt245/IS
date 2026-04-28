@@ -1,0 +1,630 @@
+5. Implement caesar cipher substitution operation. 
+
+# Caesar Cipher Program
+
+def encrypt(text, key):
+    result = ""
+
+    for char in text:
+        if char.isalpha():
+            if char.isupper():
+                result += chr((ord(char)-65+key)%26 +65)
+            else:
+                result += chr((ord(char)-97+key)%26 +97)
+        else:
+            result += char
+
+    return result
+
+
+def decrypt(text, key):
+    result = ""
+
+    for char in text:
+        if char.isalpha():
+            if char.isupper():
+                result += chr((ord(char)-65-key)%26 +65)
+            else:
+                result += chr((ord(char)-97-key)%26 +97)
+        else:
+            result += char
+
+    return result
+
+
+text=input("Enter Message: ")
+key=int(input("Enter Key: "))
+
+cipher=encrypt(text,key)
+print("Encrypted Text:",cipher)
+
+plain=decrypt(cipher,key)
+print("Decrypted Text:",plain)
+
+
+Output:
+
+Enter Message: HELLO
+Enter Key: 3
+
+Encrypted Text: KHOOR
+Decrypted Text: HELLO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6. Implement monoalphabetic and polyalphabetic cipher substitution operation.
+
+
+# Monoalphabetic Cipher
+
+alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+key = "QWERTYUIOPASDFGHJKLZXCVBNM"
+
+text = input("Enter Plain Text: ").upper()
+
+cipher = ""
+
+for ch in text:
+    if ch in alphabet:
+        index = alphabet.index(ch)
+        cipher += key[index]
+    else:
+        cipher += ch
+
+print("Encrypted Text:", cipher)
+
+
+
+output:
+
+Enter Plain Text: HELLO
+Encrypted Text: ITSSG
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7. Implement playfair cipher substitution operation. 
+
+# Playfair Cipher Encryption
+
+key = "MONARCHY"
+plaintext = "HELLO"
+
+matrix = [
+['M','O','N','A','R'],
+['C','H','Y','B','D'],
+['E','F','G','I','K'],
+['L','P','Q','S','T'],
+['U','V','W','X','Z']
+]
+
+# Find position
+def locate(ch):
+    if ch=='J':
+        ch='I'
+    for i in range(5):
+        for j in range(5):
+            if matrix[i][j]==ch:
+                return i,j
+
+# make digraphs
+pairs=[]
+i=0
+while i<len(plaintext):
+    a=plaintext[i]
+    if i+1<len(plaintext):
+        b=plaintext[i+1]
+        if a==b:
+            b='X'
+            i+=1
+        else:
+            i+=2
+    else:
+        b='X'
+        i+=1
+    pairs.append((a,b))
+
+cipher=""
+
+for a,b in pairs:
+    r1,c1=locate(a)
+    r2,c2=locate(b)
+
+    if r1==r2:  #same row
+        cipher+=matrix[r1][(c1+1)%5]
+        cipher+=matrix[r2][(c2+1)%5]
+
+    elif c1==c2: #same column
+        cipher+=matrix[(r1+1)%5][c1]
+        cipher+=matrix[(r2+1)%5][c2]
+
+    else: #rectangle rule
+        cipher+=matrix[r1][c2]
+        cipher+=matrix[r2][c1]
+
+print("Encrypted Text:",cipher)
+
+
+
+output:
+
+Encrypted Text: CFSUPM
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8.  Implement hill cipher substitution operation.
+
+
+import numpy as np
+
+# Key matrix
+key = np.array([[3,3],
+                [2,5]])
+
+# Plain text "HI"
+message = np.array([[7],
+                    [8]])
+
+# Encryption
+cipher = np.dot(key,message)%26
+
+print("Encrypted Vector:")
+print(cipher)
+
+# Convert numbers to letters
+for i in cipher:
+    print(chr(i[0]+65), end="")
+
+
+output:
+
+Encrypted Vector:
+[[19]
+ [ 2]]
+
+Cipher Text: TC
+
+
+
+
+
+General Program (User Input)
+
+import numpy as np
+
+key=np.array([[3,3],[2,5]])
+
+text=input("Enter 2 letters: ").upper()
+
+msg=np.array([
+[ord(text[0])-65],
+[ord(text[1])-65]
+])
+
+cipher=np.dot(key,msg)%26
+
+print("Cipher Text:",end=" ")
+for i in cipher:
+    print(chr(i[0]+65),end="")
+
+output:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+9. Implement rail fence cipher transposition operation. 
+
+Python Program (2 Rails)
+
+# Rail Fence Cipher
+
+def rail_fence_encrypt(text):
+    
+    rail1=""
+    rail2=""
+    
+    for i in range(len(text)):
+        if i%2==0:
+            rail1 += text[i]
+        else:
+            rail2 += text[i]
+
+    return rail1 + rail2
+
+
+text=input("Enter Plain Text: ")
+
+cipher=rail_fence_encrypt(text)
+
+print("Encrypted Text:",cipher)
+
+output:
+
+Enter Plain Text: HELLOWORLD
+
+Encrypted Text: HLOOLELWRD
+
+
+
+
+
+General 3-Rail Version (Better for Viva)
+
+def encryptRailFence(text,key):
+
+    rail=[['\n' for i in range(len(text))]
+             for j in range(key)]
+
+    dir_down=False
+    row,col=0,0
+
+    for i in range(len(text)):
+
+        if row==0 or row==key-1:
+            dir_down= not dir_down
+
+        rail[row][col]=text[i]
+        col+=1
+
+        if dir_down:
+            row+=1
+        else:
+            row-=1
+
+    result=[]
+    for i in range(key):
+        for j in range(len(text)):
+            if rail[i][j]!='\n':
+                result.append(rail[i][j])
+
+    return("" . join(result))
+
+
+text=input("Enter Text:")
+key=3
+
+print("Encrypted Text:",
+encryptRailFence(text,key))
+
+
+output:
+
+Enter Text: WEAREDISCOVERED
+Encrypted Text: WECRERDSOEEAIVD
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10. Implement row transposition cipher transposition operation. 
+
+
+# Row Transposition Cipher
+
+import math
+
+text=input("Enter Plain Text: ").replace(" ","").upper()
+
+key=[3,1,2]
+cols=len(key)
+
+rows=math.ceil(len(text)/cols)
+
+# Padding if needed
+while len(text)<rows*cols:
+    text+='X'
+
+# Create matrix
+matrix=[]
+k=0
+
+for i in range(rows):
+    row=[]
+    for j in range(cols):
+        row.append(text[k])
+        k+=1
+    matrix.append(row)
+
+print("\nMatrix:")
+for r in matrix:
+    print(r)
+
+# Encryption
+cipher=""
+
+for num in sorted(key):
+    col=key.index(num)
+
+    for r in range(rows):
+        cipher+=matrix[r][col]
+
+print("\nEncrypted Text:",cipher)
+
+
+
+output:
+
+Enter Plain Text: ATTACKNOW
+
+Matrix:
+['A','T','T']
+['A','C','K']
+['N','O','W']
+
+Encrypted Text: TCOTKWAAN
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+11.  Implement product cipher transposition operation. 
+
+# Product Cipher
+# Caesar + Rail Fence
+
+def caesar_encrypt(text,key):
+    result=""
+
+    for ch in text:
+        if ch.isalpha():
+            shift=(ord(ch.upper())-65+key)%26
+            result+=chr(shift+65)
+
+    return result
+
+
+def rail_fence(text):
+    rail1=""
+    rail2=""
+
+    for i in range(len(text)):
+        if i%2==0:
+            rail1+=text[i]
+        else:
+            rail2+=text[i]
+
+    return rail1+rail2
+
+
+text=input("Enter Plain Text: ")
+key=3
+
+# Step 1 substitution
+sub=caesar_encrypt(text,key)
+print("After Caesar Cipher:",sub)
+
+# Step 2 transposition
+final=rail_fence(sub)
+print("Final Product Cipher:",final)
+
+
+output:
+
+Enter Plain Text: HELLO
+
+After Caesar Cipher: KHOOR
+Final Product Cipher: KORHO
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. Demonstrate the use of Network tools: ping, ipconfig, ifconfig, tracert, arp, netstat, 
+whois. 
+
+
+Tests connectivity between two hosts.
+
+ping google.com
+
+Reply from 142.x.x.x
+Packets Sent =4 Received =4 Lost =0
+
+
+Displays IP configuration.
+
+ipconfig
+ipconfig /all
+ip addr
+
+IPv4 Address : 192.168.1.5
+Subnet Mask  : 255.255.255.0
+Default Gateway: 192.168.1.1
+
+eth0
+inet 192.168.1.10
+
+
+
+Displays Address Resolution Protocol table.
+
+arp -a
+
+192.168.1.1  aa-bb-cc-dd
+
+
+
+
+Displays active connections and ports.
+
+netstat -an
+
+TCP 127.0.0.1:80 LISTENING
+
+
+
+
+
+Shows route taken by packets.
+
+tracert google.com
+traceroute google.com
+
+1 Router
+2 ISP
+3 Destination
+
+
+
+
+Displays domain ownership information.
+
+whois google.com
+
+Registrar : Google LLC
+Domain Name : google.com
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2. Use of Password cracking tools: John the Ripper, Ophcrack. Verify the strength of 
+passwords using these tools. 
+
+
+openssl passwd -1 password123
+
+$1$abc123$XYZ....
+
+user:$1$abc123$XYZ....
+
+passwords.txt
+
+john passwords.txt
+
+john --show passwords.txt
+
+
+
+
+
+
+
+
+
+
+
+
+3. Use nmap/zenmap to analyze a remote machine. 
+
+Using Nmap (Command Line)
+
+1) Basic Scan
+nmap scanme.nmap.org
+
+
+2) SYN Scan
+nmap -sS scanme.nmap.org
+
+
+3) Service Version Detection
+nmap -sV scanme.nmap.org
+
+
+4) OS Detection
+nmap -O scanme.nmap.org
+
+
+5) Aggressive Scan
+nmap -A scanme.nmap.org
+
+
+
+
+
